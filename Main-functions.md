@@ -120,3 +120,41 @@ These constructs are not necessarly syntactically correct in python/julia. For t
 parse_equation(s: string) -> dict[string,string]  # {'expr': ...}, or {'lhs': ..., 'rhs': ...}
 ```
 
+# Compile expressions
+
+We support two ways to create function from a list of equation.
+
+We can compile higher order derivatives w.r.t. to one list of arguments:
+
+```
+f = make_function(
+      [:(a+b),:(c+alpha*d(1))],          # list of equations
+      [(:a,0),(:b,0),(:c,0),(d,:1)],     # list of variables to differentiate
+      [:alpha]                           # list of parameters
+)
+
+res, jac, hes = f(x,p, diff=2)  # derivatives of any order w.r.t x
+```
+We can compiler first order derivatives w.r.t. to many arguments (vectorized by default)
+
+```
+f = make_function(
+      [:(a+b),:(c+alpha*d(1))],          # list of equations
+      {:states=>[(:a,0),(:b,0)],:controls=>[(:c,0)],:other=>[(d,:1)]}, # ordereddict of variables to differentiate
+      [:alpha]                           # list of parameters
+)
+
+res, res_s, res_c, res_o = f(states, controls, other, diff=1)  # derivatives of any order w.r.t x
+```
+
+Terminology points:
+- Should have two different names ? Currently dolo has `compile_higher_order_function` for the first kind, `make_function` . We could dispatch on argument types but may loose some transparency
+- `make_function` seems adequate for a function which can behave in many different ways. If we compile a specific version instead (like vectorized/second order), we should call `make_method` instead. This would make it consistent with julia terminology and replace the loosely defined concept of `standard_function` in dolo. On the python side: `model.functions` would have clever functions which can do many things and may not be type-stable while  `model.methods` (or smthg like), would provide a way to get specialized functions (possibly generated).
+```
+
+Additional options: the make_method/make_functions can take additional arguments:
+- definitions: cleverly substituted variables (substituted formally or prepended to the code)
+- targets: for multi-argument functions, we support recursive definitions which require a list of variables to be assigned
+- funname
+- mutating (`make_method`): ??
+- allocating (`make_method`): whether output vector is created
