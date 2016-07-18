@@ -101,11 +101,18 @@ latex(equation_string, var_types)   # latex('a = y(1)|y<=1', {:variables=>[:y]})
 In `compiler.py/compiler.jl` (some of it is currently in `codegen.py`)
 
 ```
-parse(s: string) -> expression
 str(e: expression) -> string     # dump(e) in python ?
 ```
 
-# Equations
+# Parsing:
+
+in `parser.(py|jl)` ?
+
+## expressions
+
+parse(s: string) -> expression
+
+## equations
 
 In `equations.py/equations.jl` ?
 
