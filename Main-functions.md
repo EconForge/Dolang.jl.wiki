@@ -101,7 +101,7 @@ latex(equation_string, var_types)   # latex('a = y(1)|y<=1', {:variables=>[:y]})
 In `compiler.py/compiler.jl` (some of it is currently in `codegen.py`)
 
 ```
-str(e: expression) -> string     # dump(e) in python ?
+str(e: expression) -> string     # string(e) in Julia
 ```
 
 # Parsing:
