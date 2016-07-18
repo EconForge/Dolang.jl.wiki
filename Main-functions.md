@@ -2,11 +2,6 @@
 
 In  `symbolic.py/symbolic.jl` ?
 
-```
-parse(s: string) -> expression
-str(e: expression) -> string     # dump(e) in python ?
-```
-
 We recognize several types of symbols in expressions. Each of them is mapped to a unique string:
 
 
@@ -18,14 +13,14 @@ We recognize several types of symbols in expressions. Each of them is mapped to 
 Normalized symbols are created and converted back with:
 
 ```
-normalize_symbol(e: expression) -> string
-denormalize_symbol(s: string) -> expression
+normalize_symbol(e: expression) -> expression
+denormalize_symbol(s: expression) -> expression
 ```
 
 For full expressions:
 ```
-normalize(e: expression) -> string
-denormalize(s: string) -> expression
+normalize(e: expression) -> expression
+denormalize(s: expression) -> expression
 ```
 
 
@@ -86,7 +81,7 @@ trisolve(system: Dict) -> solution: OrderedDict
 ctrisolve(system: Dict) -> solution: OrderedDict
 ```
 
-# Latex
+# Printing
 
 In latex.py/latex.jl.
 
@@ -100,6 +95,14 @@ latex(var_struct) # latex((:a,1)) -> `a_{t+1}`
 latex(expr, variables: List[symbols])
 latex(expr, var_types: Dict)
 latex(equation_string, var_types)   # latex('a = y(1)|y<=1', {:variables=>[:y]})
+```
+
+
+In `compiler.py/compiler.jl` (some of it is currently in `codegen.py`)
+
+```
+parse(s: string) -> expression
+str(e: expression) -> string     # dump(e) in python ?
 ```
 
 # Equations
@@ -121,6 +124,8 @@ parse_equation(s: string) -> dict[string,string]  # {'expr': ...}, or {'lhs': ..
 ```
 
 # Compile expressions
+
+In `compiler.py` or `function_compiler.py`
 
 We support two ways to create function from a list of equation.
 
