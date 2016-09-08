@@ -8,7 +8,7 @@ We recognize several types of symbols in expressions. Each of them is mapped to 
 | Symbol types   | Example           | Simple structure            | Normalized string         |  Latex        |
 | -------------- |:-----------------:|:---------------------------:| :------------------------:|:-------------------------:|
 | parameter      | p                 |   `:p`                      |  `_p_`                    |   `p`                     |
-| variable       | `v, v(-1), v(1)`  |   `(:v,0), (:v,-1), (:v,1)` | `_v___, _v__m1_, _v__p1`  | `v_{t}, v_{t-1}, v_{t+1}` |
+| variable       | `v, v(-1), v(1)`  |   `(:v,0), (:v,-1), (:v,1)` | `_v___, _v__m1_, _v__p1_`  | `v_{t}, v_{t-1}, v_{t+1}` |
 
 Normalized symbols are created and converted back with:
 
